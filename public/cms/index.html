@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>X.509 인증서 암복호화 테스트</title>
+<style>
+*{box-sizing:border-box}
+body{margin:32px auto;padding:0 16px;max-width:980px;background:#f3f6fa;color:#182b41;font:16px/1.55 system-ui,sans-serif}
+h1{font-size:clamp(22px,4vw,32px);margin:4px 0}
+p{margin:6px 0 16px;color:#486077}
+section{background:white;border:1px solid #d8e1ec;border-radius:14px;padding:18px;margin-top:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+label,b{font-weight:700}
+textarea{width:100%;resize:vertical;border:1px solid #bbc9d9;border-radius:7px;padding:10px;font:14px/1.5 monospace;margin:10px 0}
+button,input::file-selector-button{cursor:pointer;color:#155590;background:#eaf3ff;border:0;border-radius:7px;padding:9px 13px;font:inherit}
+input{max-width:100%}
+.primary{background:#125caa;color:white;font-weight:600}
+button:hover{filter:brightness(.93)}
+#status{display:block;font-weight:600;color:#126148;margin-top:12px}
+#status.error{color:#b52323}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid section{min-width:0}
+@media(max-width:700px){.grid{display:block}}
+</style>
+<main>
+<b>CMS · RSA / AES-256-CBC</b>
+<h1>X.509 인증서 암복호화 테스트</h1>
+<p>모든 처리는 이 브라우저에서 이루어집니다. 테스트용 키와 메시지만 사용하세요. 인증서 신뢰 여부와 메시지 무결성은 검증하지 않습니다.</p>
+<section>
+<div class="row"><label for="cert">수신자 인증서 · PEM</label><button id="sample">dgkim 인증서 불러오기</button></div>
+<textarea id="cert" rows="4" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----"></textarea>
+<div class="row"><input type="file" data-target="cert" aria-label="인증서 파일"><span id="subject"></span></div>
+</section>
+<div class="grid">
+<section>
+<label for="plain">평문 · UTF-8</label>
+<textarea id="plain" rows="8" placeholder="암호화할 메시지 또는 복호화 결과"></textarea>
+<button class="primary" id="encrypt">암호화</button>
+</section>
+<section>
+<label for="cipher">암호문 · CMS PEM</label>
+<textarea id="cipher" rows="8" spellcheck="false" placeholder="-----BEGIN CMS-----"></textarea>
+<div class="row"><input type="file" data-target="cipher" aria-label="암호문 파일"><button id="save">PEM 저장</button></div>
+</section>
+</div>
+<section>
+<label for="key">복호화용 RSA 개인키 · PEM</label>
+<p>선택한 인증서와 짝을 이루는 암호 없는 개인키가 필요합니다. dgkim 개인키는 제공하지 않습니다.</p>
+<textarea id="key" rows="3" autocomplete="off" spellcheck="false" placeholder="-----BEGIN PRIVATE KEY-----"></textarea>
+<div class="row"><input type="file" data-target="key" aria-label="개인키 파일"><button id="clear">입력 지우기</button><button class="primary" id="decrypt">복호화</button></div>
+</section>
+<output id="status" role="status"></output>
+</main>
+<!-- node-forge 1.4.5 · see LICENSE -->
+<script src="forge.min.js"></script>
+<script src="cms.js"></script>
+</html>
